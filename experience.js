@@ -18,7 +18,7 @@ const STICKERS=['⭐','🦋','💗','🌸','🌈','🐱','📚','🎀','🪐','�
 const SUPPLIES=['Science book','Geography book','Maths book','English book','Phone','Backpack','Pencil case'];
 const ROOMS=['hall','class','locker','cafeteria','pe','assembly','bathroom','creator'];
 function initial(){return{
- entered:false,room:'hall',muted:true,paused:false,clock:8,friendIndex:0,
+ entered:false,room:'hall',muted:true,paused:false,clock:8,friendIndex:0,hallFocus:'',spiderFound:false,realismV4:true,
  char:{name:'Emily',gender:'girl',skin:'#c6a078',eyes:'#4688b2',hair:'#4c322b',style:'highpony',freckles:true},
  locker:{open:false,color:'#9bd5ef',stickers:[],photo:false,items:SUPPLIES.slice()},
  bag:[],selectedFoods:[],selectedDesserts:[],selectedDrink:'water',servedFoods:[],servedDesserts:[],servedDrink:null,
@@ -33,9 +33,9 @@ function load(){try{const data=JSON.parse(localStorage.getItem(KEY)),s=initial()
  for(const k of ['bag','selectedFoods','selectedDesserts','servedFoods','servedDesserts'])if(!Array.isArray(s[k]))s[k]=[];
  if(!Array.isArray(s.locker.items))s.locker.items=SUPPLIES.slice();
  if(!Array.isArray(s.locker.stickers))s.locker.stickers=[];if(!Array.isArray(s.completedLessons))s.completedLessons=[];
- s.char.name=String(s.char.name||'Emily').slice(0,22);s.paused=false;return s;
+ s.char.name=String(s.char.name||'Emily').slice(0,22);if(data.realismV4!==true&&s.char.name.toLowerCase()==='emily')s.char.eyes='#4688b2';s.realismV4=true;s.paused=false;return s;
 }catch(e){return initial();}}
-let state=load(),ctx=null,toastTimer=0,expanded=false;
+let state=load(),ctx=null,toastTimer=0,expanded=Boolean(state.entered&&state.room==='hall');
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
 function toast(message){const t=document.getElementById('notice');if(!t)return;clearTimeout(toastTimer);t.textContent=message;t.classList.add('show');toastTimer=setTimeout(function(){t.classList.remove('show');},2700);}
 function sound(f,d,volume,slide){if(state.muted||state.paused)return;try{
@@ -94,10 +94,11 @@ function hallPanel(){
  'You can hear the PE whistle outside!',
  'There is a whole-school assembly this morning.'
  ];
- return heading('Your school hallway','LIGHT BLUE LOCKERS · BUSY CORRIDOR')+
- '<p class="small-text">Look around: lockers, classmates, classroom doors and students walking by. Choose where you want to go.</p>'+
- '<div class="speech"><strong>'+esc(friend.name)+':</strong> '+esc(lines[state.friendIndex%lines.length])+'</div>'+
- rowButtons([button('💬 Talk to student','talk','secondary'),button('🔔 School bell','ring','secondary'),'<button class="action-btn" data-room="class">Enter a lesson →</button>','<button class="action-btn secondary" data-room="bathroom">🚻 Bathroom</button>']);
+ return heading('Main school corridor','BRIGHT BLUE · REAL SCHOOL DETAILS')+
+ '<p class="small-text">Walk past reachable pale-blue lockers, classroom doors, real school notices, a drinking fountain, trophies and a few tiny spiders hidden in corners.</p>'+
+ '<div class="speech"><strong>'+esc(state.hallFocus?'What you noticed':friend.name)+':</strong> '+esc(state.hallFocus||lines[state.friendIndex%lines.length])+'</div>'+
+ rowButtons([button('💬 Talk to student','talk','secondary'),button('📌 Read noticeboard','hall-notice','secondary'),button('💧 Drink water','hall-water','secondary'),button('🕷 Spot spiders','hall-spider','secondary')])+
+ rowButtons([button('🔔 School bell','ring','secondary'),'<button class="action-btn" data-room="class">Enter a lesson →</button>','<button class="action-btn secondary" data-room="bathroom">🚻 Bathroom</button>']);
 }
 function classPanel(){
  const title=state.lesson,t=W.teachers[title],s=W.subjects[title];
@@ -180,14 +181,14 @@ function bathPanel(){return heading('Bathroom','WASH YOUR HANDS')+
  rowButtons([button('🫧 Wash hands','wash'),back()]);}
 function world(){
  switch(state.room){
- case 'hall':return W.stage.hall()+panel(hallPanel());
+ case 'hall':return W.stage.hall(state)+panel(hallPanel());
  case 'class':return W.stage.classroom(state.lesson,state.raised)+panel(classPanel(),true);
  case 'locker':return W.stage.locker(state)+panel(lockerPanel(),true);
  case 'cafeteria':return W.stage.cafeteria()+panel(cafeteriaPanel(),true);
  case 'pe':return W.stage.pe(state)+panel(netballPanel(),true);
  case 'assembly':return W.stage.assembly()+panel(assemblyPanel());
  case 'bathroom':return W.stage.bathroom()+panel(bathPanel());
- default:return W.stage.hall()+panel(hallPanel());
+ default:return W.stage.hall(state)+panel(hallPanel());
  }
 }
 function render(){
@@ -196,7 +197,7 @@ function render(){
  root.innerHTML='<div class="app-shell '+(expanded?'expanded':'')+'">'+header()+'<main class="game-main">'+(!state.entered||state.room==='creator'?creator():world())+overlay+'<button class="expand-game" data-action="immersive" aria-pressed="'+expanded+'" aria-label="'+(expanded?'Show game controls':'Expand game to fill screen')+'">'+(expanded?'↙ Show controls':'⛶ Fill screen')+'</button></main>'+bar()+'</div>';
  if(state.entered&&state.room==='pe'){const a=root.querySelector('.emily-player');if(a){a.style.left=state.netball.x+'%';a.style.top=state.netball.y+'%';}}
 }
-function go(room){if(!ROOMS.includes(room))return;state.room=room;state.paused=false;state.eating=false;state.clock=Math.min(15,state.clock+1);if(room==='class'){state.raised=false;state.classReply='';}save();render();tap();ambient();}
+function go(room){if(!ROOMS.includes(room))return;expanded=room==='hall';state.room=room;state.paused=false;state.eating=false;state.clock=Math.min(15,state.clock+1);if(room==='class'){state.raised=false;state.classReply='';}save();render();tap();ambient();}
 function personalise(key,val){
  const p=state.char;
  if(key==='gender'&&['girl','boy'].includes(val))p.gender=val;
@@ -243,10 +244,14 @@ function act(action){
  if(action==='sound'){state.muted=!state.muted;save();render();if(!state.muted){sound(690,.15,.044);toast('School sounds on');ambient();}else{if(window.speechSynthesis)window.speechSynthesis.cancel();toast('Muted');}return;}
  if(state.paused)return;
  switch(action){
- case 'start':state.char.name=String(state.char.name||'Emily').trim().slice(0,22)||'Emily';state.entered=true;state.room='hall';state.clock=8;save();render();toast('Welcome to Maplewood High, '+state.char.name+'!');bell();return;
- case 'edit':state.room='creator';save();render();return;
+ case 'start':state.char.name=String(state.char.name||'Emily').trim().slice(0,22)||'Emily';state.entered=true;expanded=true;state.room='hall';state.clock=8;save();render();toast('Welcome to Maplewood High, '+state.char.name+'!');bell();return;
+ case 'edit':expanded=false;state.room='creator';save();render();return;
  case 'freckles':state.char.freckles=!state.char.freckles;save();render();return;
- case 'talk':state.friendIndex=(state.friendIndex+1)%25;save();render();tap();return;
+ case 'talk':state.hallFocus='';state.friendIndex=(state.friendIndex+1)%25;save();render();tap();speak('Hi '+state.char.name+'!');return;
+ case 'hall-notice':state.hallFocus='Today: science, geography, maths and PE. Netball practice is on the outdoor court.';save();render();toast('You read the school noticeboard.');return;
+ case 'hall-water':state.hallFocus='You take a refreshing drink from the water fountain.';save();render();toast('Refreshing water!');tap();return;
+ case 'hall-trophies':state.hallFocus='The display has trophies for netball, football, music and art.';save();render();toast('You inspected the school trophy cabinet.');return;
+ case 'hall-spider':if(!state.spiderFound){state.spiderFound=true;state.stars++;}state.hallFocus='You spotted two tiny spiders tucked into the corners of the corridor. They are minding their own business.';save();render();toast('You found the tiny spiders!');return;
  case 'ring':bell();toast('DING-DONG! Time for your next lesson!');return;
  case 'raise':state.raised=true;state.classReply='Yes, '+state.char.name+'? Can you answer my question?';save();render();speak(state.classReply);return;
  case 'lower':state.raised=false;state.classReply='Thank you, '+state.char.name+'. Let us carry on.';save();render();return;
