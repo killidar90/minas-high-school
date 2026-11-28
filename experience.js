@@ -19,7 +19,7 @@ const SUPPLIES=['Science book','Geography book','Maths book','English book','Pho
 const ROOMS=['hall','class','locker','cafeteria','pe','assembly','bathroom','creator'];
 function initial(){return{
  entered:false,room:'hall',muted:true,paused:false,clock:8,friendIndex:0,
- char:{name:'Emily',gender:'girl',skin:'#c6a078',eyes:'#85704f',hair:'#4c322b',style:'highpony',freckles:true},
+ char:{name:'Emily',gender:'girl',skin:'#c6a078',eyes:'#4688b2',hair:'#4c322b',style:'highpony',freckles:true},
  locker:{open:false,color:'#9bd5ef',stickers:[],photo:false,items:SUPPLIES.slice()},
  bag:[],selectedFoods:[],selectedDesserts:[],selectedDrink:'water',servedFoods:[],servedDesserts:[],servedDrink:null,
  foodTab:'main',eating:false,lesson:'Science',raised:false,answers:{},classReply:'',assemblyJoined:false,assemblyClaps:0,
@@ -35,7 +35,7 @@ function load(){try{const data=JSON.parse(localStorage.getItem(KEY)),s=initial()
  if(!Array.isArray(s.locker.stickers))s.locker.stickers=[];if(!Array.isArray(s.completedLessons))s.completedLessons=[];
  s.char.name=String(s.char.name||'Emily').slice(0,22);s.paused=false;return s;
 }catch(e){return initial();}}
-let state=load(),ctx=null,toastTimer=0;
+let state=load(),ctx=null,toastTimer=0,expanded=false;
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
 function toast(message){const t=document.getElementById('notice');if(!t)return;clearTimeout(toastTimer);t.textContent=message;t.classList.add('show');toastTimer=setTimeout(function(){t.classList.remove('show');},2700);}
 function sound(f,d,volume,slide){if(state.muted||state.paused)return;try{
@@ -75,8 +75,8 @@ function creator(){
  data.map(function(a){return '<button class="swatch '+(p[key]===a[1]?'selected':'')+'" title="'+esc(a[0])+'" style="background:'+a[1]+'" data-custom="'+key+':'+a[1]+'" aria-label="'+esc(label+' '+a[0])+'"></button>';}).join('')+'</div></div>';}
  const scene='<section class="world-stage creator-scene"><div class="creator-preview">'+W.avatar(p)+'<span class="preview-label">'+esc(p.name)+'</span></div>'+
  '<div class="creator-copy"><span class="eyebrow">CHARACTER CREATOR</span><h1>Your school.<br>Your story.</h1>'+
- '<p>Start as Emily: hazel eyes, a high ponytail with a fringe, freckles and golden-olive skin. You can personalise everything.</p>'+
- '<span class="mini-chip green">✨ Realistic-school, anime-style art</span></div></section>';
+ '<p>Start as Emily with blue eyes, visible eyelashes, a full ponytail, a proper fringe and freckles. Choose your own look.</p>'+
+ '<span class="mini-chip green">✨ More lifelike character details</span></div></section>';
  const controls=heading('Make your character','YOUR OWN LOOK')+
  '<div class="editor-line"><label for="student-name">Name</label><input type="text" id="student-name" maxlength="22" value="'+esc(p.name)+'" /></div>'+
  '<div class="editor-line"><label>Character</label><button class="mini-chip '+(p.gender==='girl'?'selected':'')+'" data-custom="gender:girl">Girl</button><button class="mini-chip '+(p.gender==='boy'?'selected':'')+'" data-custom="gender:boy">Boy</button></div>'+
@@ -193,7 +193,7 @@ function world(){
 function render(){
  document.body.classList.toggle('is-paused',state.paused);
  const overlay=state.paused?'<div class="pause-scrim"><div class="pause-card"><div style="font-size:44px">⏸️</div><h2>School day paused</h2><p>Everyone is waiting for you.</p><button class="action-btn" data-action="pause">▶️ Play again</button></div></div>':'';
- root.innerHTML='<div class="app-shell">'+header()+'<main class="game-main">'+(!state.entered||state.room==='creator'?creator():world())+overlay+'</main>'+bar()+'</div>';
+ root.innerHTML='<div class="app-shell '+(expanded?'expanded':'')+'">'+header()+'<main class="game-main">'+(!state.entered||state.room==='creator'?creator():world())+overlay+'<button class="expand-game" data-action="immersive" aria-pressed="'+expanded+'" aria-label="'+(expanded?'Show game controls':'Expand game to fill screen')+'">'+(expanded?'↙ Show controls':'⛶ Fill screen')+'</button></main>'+bar()+'</div>';
  if(state.entered&&state.room==='pe'){const a=root.querySelector('.emily-player');if(a){a.style.left=state.netball.x+'%';a.style.top=state.netball.y+'%';}}
 }
 function go(room){if(!ROOMS.includes(room))return;state.room=room;state.paused=false;state.eating=false;state.clock=Math.min(15,state.clock+1);if(room==='class'){state.raised=false;state.classReply='';}save();render();tap();ambient();}
@@ -238,6 +238,7 @@ function netball(action){
  }
 }
 function act(action){
+ if(action==='immersive'){expanded=!expanded;render();return;}
  if(action==='pause'){state.paused=!state.paused;save();render();if(state.paused&&window.speechSynthesis)window.speechSynthesis.cancel();return;}
  if(action==='sound'){state.muted=!state.muted;save();render();if(!state.muted){sound(690,.15,.044);toast('School sounds on');ambient();}else{if(window.speechSynthesis)window.speechSynthesis.cancel();toast('Muted');}return;}
  if(state.paused)return;
