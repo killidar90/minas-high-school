@@ -56,3 +56,90 @@ body.is-paused .walk-actor,body.is-paused .assembly-student,body.is-paused .cour
  .court-player.emily-player{width:clamp(32px,7vw,45px);height:clamp(55px,13vw,74px)}
 }
 @media (max-height:500px){.room-panel.tall{max-height:49dvh}.room-panel{max-height:40dvh}.creator-copy h1{font-size:19px}}
+
+
+
+/* v4: more natural school corridor, accessible lockers and environmental details */
+.hall-stage{
+ background:linear-gradient(180deg,#fff 0%,#f8fdff 34%,#f3faff 62%,#c5e5f6 62%,#eaf7ff 100%);
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+}
+.hall-stage:before{opacity:0}
+.hall-stage:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:10;box-shadow:inset 0 14px 26px #b0d3e51e,inset 0 -10px 32px #8dc7e51a}
+.hall-back-wall{position:absolute;z-index:1;top:18%;left:36%;width:28%;height:51%;background:linear-gradient(100deg,#e3f5ff,#fbfeff 45%,#e5f6fc);border-left:2px solid #d2e4ea;border-right:2px solid #d2e4ea}
+.hall-left-wall,.hall-right-wall{position:absolute;z-index:2;top:17%;bottom:0;width:45%;background:linear-gradient(105deg,#f4fcff 4%,#f9fdff 35%,#e4f5fd 90%);box-shadow:inset 0 -30px 42px #9fcce51c}
+.hall-left-wall{left:0;clip-path:polygon(0 0,100% 17%,100% 59%,0 100%)}
+.hall-right-wall{right:0;clip-path:polygon(0 17%,100% 0,100% 100%,0 59%);background:linear-gradient(80deg,#e9f6fc,#fff 68%,#edf9ff)}
+.hall-ceiling{z-index:3;top:0;height:28%;background:linear-gradient(180deg,#fff 0%,#fff 68%,#eaf4f8 100%);clip-path:polygon(0 0,100% 0,62% 100%,38% 100%);box-shadow:0 4px 11px #a4b9c426}
+.hall-ceiling span{position:absolute;height:6%;min-height:5px;width:18%;border-radius:2px;background:#fff;box-shadow:0 0 3px 4px #fff,0 0 24px 8px #eaf9ff}
+.hall-ceiling span:nth-child(1){top:20%;left:12%;width:24%}
+.hall-ceiling span:nth-child(2){top:20%;left:64%;width:24%}
+.hall-ceiling span:nth-child(3){top:68%;left:47%;width:6%}
+.hall-floor{z-index:3;bottom:0;height:42%;background:repeating-linear-gradient(0deg,transparent 0 39px,#bcddeb9c 39px 41px),repeating-linear-gradient(90deg,transparent 0 50px,#d4e7ef88 50px 52px),linear-gradient(90deg,#d6effb,#fff 51%,#d9effa);clip-path:polygon(39% 0,61% 0,100% 100%,0 100%);box-shadow:inset 0 11px 15px #b5d5e42a}
+.hall-end-door{position:absolute;z-index:3;top:35%;left:46%;height:29%;width:8%;min-width:27px;border:4px solid #d2e3eb;background:linear-gradient(90deg,#7fabbf,#a9d0df 48%,#91bfd3 49%,#b3dbe8 52%);box-shadow:0 0 0 2px #f7fcff;text-align:center}
+.hall-end-door:after{content:"";position:absolute;right:12%;top:50%;height:4px;width:4px;border-radius:50%;background:#dce7eb}
+.hall-end-door span{position:absolute;top:-24px;left:-35%;width:170%;padding:3px 0;background:#f8fcff;border:1px solid #a9cddd;font-size:clamp(5px,.8vw,9px);letter-spacing:.08em;font-weight:850;color:#466e85}
+.hall-windows{position:absolute;z-index:4;top:23%;right:4%;width:31%;height:18%;display:flex;gap:3px;transform:perspective(400px) rotateY(-23deg) skewY(-3deg)}
+.hall-windows span{flex:1;min-width:0;border:4px solid #fff;background:linear-gradient(#8dcff4,#c6e9ff 72%,#c4e0bc 73%);box-shadow:0 2px 8px #85aab84f}
+.hall-clock{position:absolute;z-index:5;top:23%;left:49%;width:clamp(19px,3vw,37px);aspect-ratio:1;border:3px solid #b3c1cb;border-radius:50%;background:#fff;box-shadow:0 2px 4px #6c94a24a}
+.hall-clock:before,.hall-clock:after{content:"";position:absolute;left:50%;bottom:50%;width:1.4px;background:#3d5268;transform-origin:bottom center}
+.hall-clock:before{height:31%;transform:rotate(42deg)}.hall-clock:after{height:41%;transform:rotate(218deg)}
+.hall-stage .locker-bank{z-index:5;position:absolute;top:43%;width:41%;height:29%;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));grid-template-rows:1fr;gap:2px;padding:3px;background:#c4eafa;border:3px solid #8fcbe8;box-shadow:0 9px 14px #538eb552}
+.hall-stage .bank-left{left:-4%;right:auto;transform-origin:left center;transform:perspective(490px) rotateY(24deg) skewY(-6deg)}
+.hall-stage .bank-right{right:-4%;left:auto;transform-origin:right center;transform:perspective(490px) rotateY(-24deg) skewY(6deg)}
+.hall-locker{position:relative;overflow:hidden;background:linear-gradient(90deg,#b8e9ff 0%,#b2e6ff 35%,#96d6f5 100%);border:1px solid #6db5db;border-radius:1px;box-shadow:inset 2px 0 3px #fff9}
+.hall-locker i{top:17%;left:20%;right:20%;height:10%;border-top:2px solid #72b4d6;border-bottom:2px solid #72b4d6}
+.hall-locker b{right:11%;top:52%;height:17%;width:3px;background:#d8f5ff;border:1px solid #79afd0}
+.hall-door,.locker-sign{z-index:8;background:#f7fdfffa;border:1.5px solid #b4d6e6;border-radius:3px;color:#385a6c;box-shadow:0 2px 5px #3a657a24;font-size:clamp(7px,1vw,12px);font-weight:800;letter-spacing:.07em;white-space:nowrap;padding:4px 7px}
+.hall-stage .door-left{top:35%;left:4%}
+.hall-stage .door-right{top:35%;right:3%;left:auto}
+.hall-stage .door-far{top:29%;left:45%;padding:3px;font-size:clamp(5px,.7vw,8px);z-index:6}
+.hall-stage .locker-sign{bottom:11%;left:6%;top:auto;transform:none;font-size:clamp(8px,1vw,11px);background:#e4f6ff}
+.hall-notice{position:absolute;z-index:7;top:24%;left:3%;width:20%;height:14%;padding:4px;background:#fffce8;border:5px solid #c6aa80;box-shadow:0 3px 7px #5f789c50;transform:perspective(300px) rotateY(13deg);color:#34546b;text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px}
+.hall-notice strong{font-size:clamp(6px,1.1vw,11px);letter-spacing:.04em}
+.hall-notice small{font-size:clamp(5px,.8vw,8px);font-weight:600;line-height:1.1}
+.hall-notice i{position:absolute;bottom:7%;width:29%;height:4px;background:#b7cce9}
+.hall-notice i:nth-last-child(2){left:11%}.hall-notice i:last-child{right:11%;background:#edc1d0}
+.hall-fire-alarm{position:absolute;top:42%;left:1.5%;z-index:7;width:12px;height:15px;background:#e44647;border:2px solid #a53d42;border-radius:2px;box-shadow:0 2px 5px #0002}
+.hall-radiator{position:absolute;z-index:6;right:1%;bottom:20%;height:10%;width:14%;border:3px solid #e3f4fd;background:repeating-linear-gradient(90deg,#fff 0 7px,#c6dbe6 7px 10px);box-shadow:0 2px 8px #7195a335}
+.hall-water{position:absolute;z-index:8;right:15%;bottom:15%;height:15%;width:7%;min-width:25px;background:linear-gradient(90deg,#c4dbe4,#fff,#c2d8e3);border:2px solid #96b7c7;border-radius:4px;box-shadow:3px 5px 5px #50748636;color:#345d77}
+.hall-water:before{content:"";position:absolute;top:8%;left:20%;width:55%;height:15%;border:1px solid #9dbdcf;border-radius:1px;background:#a9d7e8}
+.hall-water span{position:absolute;top:26%;left:20%;width:60%;height:27%;border-radius:50%;border:2px solid #a1b9c4;background:#d3e7eb}
+.hall-water b{position:absolute;left:-16%;right:-16%;bottom:7%;font-size:clamp(5px,.7vw,8px);letter-spacing:.06em}
+.hall-trophies{position:absolute;z-index:7;right:4%;top:45%;width:12%;height:17%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#f9fdffbb;border:4px solid #c8dde4;box-shadow:0 3px 7px #56738638;gap:2px}
+.hall-trophies span{font-size:clamp(15px,2.5vw,30px)}.hall-trophies small{font-size:clamp(5px,.7vw,8px);font-weight:750;color:#436782}
+.hall-bench{position:absolute;z-index:6;right:24%;bottom:10%;width:15%;height:5%;border-top:8px solid #b78f68;background:#81694f;box-shadow:0 7px 0 -2px #594b3e,0 10px 8px #0002}
+.hall-bin{position:absolute;z-index:6;left:1%;bottom:7%;height:13%;width:5%;min-width:16px;background:linear-gradient(90deg,#377a95,#69a9ba);border:2px solid #246380;border-radius:4px 4px 6px 6px;box-shadow:2px 4px 7px #39566e4d}
+.hall-bin:before{content:"";position:absolute;top:-5px;left:-3px;right:-3px;height:4px;background:#274b68;border-radius:1px}
+.hall-bag{position:absolute;z-index:6;left:28%;bottom:9%;height:9%;width:5%;min-width:19px;background:linear-gradient(110deg,#395675,#203e63);border-radius:5px 5px 7px 7px;box-shadow:2px 4px 6px #182e4b55}
+.hall-bag:before{content:"";position:absolute;bottom:90%;height:15%;width:55%;left:20%;border:2px solid #274567;border-bottom:none;border-radius:6px 6px 0 0}
+.hall-planter{position:absolute;z-index:7;left:6%;bottom:15%;width:6%;height:14%;background:linear-gradient(#eee5d6,#c8beb0);clip-path:polygon(8% 32%,92% 32%,78% 100%,24% 100%);box-shadow:0 3px 8px #0002}
+.hall-planter i{position:absolute;bottom:65%;left:40%;width:35%;height:49%;background:#4a8465;border-radius:100% 0;transform-origin:bottom center;transform:rotate(32deg)}
+.hall-planter i:nth-child(2){transform:rotate(-48deg);left:13%}
+.hall-planter i:nth-child(3){transform:rotate(-12deg);left:43%;background:#629b76}
+.hall-spider{position:absolute;z-index:12;background:transparent;border:0;color:#2d3845;font-size:11px;width:27px;height:27px;display:grid;place-items:center;padding:0;opacity:.95}
+.spider-one{top:24%;right:25%}.spider-two{top:21%;left:21%}
+.hall-people{position:absolute;z-index:7;inset:0;pointer-events:none}
+.walk-actor{position:absolute;height:clamp(95px,33%,230px);width:clamp(34px,8%,72px);bottom:6%;animation:hall-natural-walk 12s ease-in-out infinite;animation-delay:calc(-1 * var(--delay));filter:drop-shadow(2px 6px 4px #315b784a)}
+.walk-actor svg{height:100%;width:100%;filter:none}
+.hall-stage .actor-0{left:9%;bottom:4%;transform:scale(.9)}
+.hall-stage .actor-1{left:22%;bottom:18%;transform:scale(.64)}
+.hall-stage .actor-2{left:33%;bottom:22%;transform:scale(.52)}
+.hall-stage .actor-3{left:59%;bottom:22%;transform:scale(.57)}
+.hall-stage .actor-4{left:76%;bottom:6%;transform:scale(.88)}
+.hall-stage .actor-5{left:87%;bottom:15%;transform:scale(.7)}
+.hall-emily{position:absolute;z-index:9;bottom:0;left:47%;height:45%;width:clamp(48px,12%,118px);pointer-events:none;filter:drop-shadow(5px 8px 5px #2a4e6850)}
+.hall-emily .teen-art{height:100%;width:100%;filter:none}
+.hall-stage .walk-actor span,.hall-stage .name-tag{display:none!important}
+@keyframes hall-natural-walk{0%{translate:-5px 0}50%{translate:5px -2px}100%{translate:-5px 0}}
+@media (max-width:520px){
+ .hall-stage .locker-bank{width:43%;height:27%;top:44%}
+ .hall-notice{width:22%;padding:2px;border-width:3px}
+ .hall-trophies{width:11%;right:3%;border-width:2px}
+ .hall-stage .door-left{left:1%}
+ .hall-stage .door-right{right:1%}
+ .hall-emily{left:44%;width:clamp(51px,15%,85px);height:48%}
+ .hall-stage .locker-sign{left:4%;bottom:7%;font-size:7px}
+ .hall-stage .scene-location{font-size:8px}
+}
+@media (prefers-reduced-motion:reduce){.hall-stage .walk-actor{animation:none}}
