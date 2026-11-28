@@ -118,7 +118,7 @@ function school(){
 function classroom(subject,raised){
  const title=subjects[subject]?subject:'Science',info=subjects[title],teacher=teachers[title],classmates=[1,2,3,4,5,6,7,8];
  let seats='<div class="class-seats">';
- classmates.forEach(function(n){const p=teen((n+title.length*3)%teens.length);seats+='<div class="class-desk"><div class="desk-head">'+avatar(p)+'</div><span>'+esc(p.name)+'</span></div>';});
+ classmates.forEach(function(n){const p=teen((n+title.length*3)%teens.length);seats+='<div class="class-desk" title="'+esc(p.name)+'"><div class="desk-head">'+avatar(p)+'</div></div>';});
  seats+='</div>';
  const extra=title==='Science'?'<div class="lab-sinks"><div class="lab-sink">🚰</div><div class="lab-tools">🧪 ⚗️ 🔬</div></div>':
  title==='Geography'?'<div class="class-prop globe">🌐</div><div class="class-prop map-prop">🗺️</div>':
@@ -126,7 +126,7 @@ function classroom(subject,raised){
  return '<section class="world-stage class-stage" aria-label="'+esc(title)+' classroom with teacher, students and school desks">'+
  '<div class="class-windows"><span></span><span></span></div><div class="class-floor"></div>'+
  '<div class="class-whiteboard"><small>'+esc(title.toUpperCase())+'</small><strong>'+esc(info.board)+'</strong><span>'+info.object+'</span></div>'+extra+
- '<div class="teacher-spot">'+avatar(teacher,'adult')+'<span>'+esc(teacher.name)+'</span></div>'+seats+
+ '<div class="teacher-spot" title="'+esc(teacher.name)+'">'+avatar(teacher,'adult')+'</div>'+seats+
  '<div class="scene-location">'+esc(title.toUpperCase())+' · LESSON</div></section>';
 }
 function cafeteria(){
@@ -134,7 +134,7 @@ function cafeteria(){
  const icons=['🥣','🍝','🍕','🍗','🍚','🥕','🥦','🌽','🥗','🐟','🍟','🥔','🥪','🍲','🧀','🍜'];
  icons.forEach(function(icon,i){trays+='<div class="counter-food"><span>'+icon+'</span></div>';});
  let chefs='';
- for(let i=0;i<4;i++){const chef={name:['Chef Rosa','Chef Ben','Chef Amira','Chef Sam'][i],gender:i%2===1?'boy':'girl',hair:hairs[i],skin:skins[i+1],eyes:'#72513d',style:i%2?'short':'bob'};chefs+='<div class="canteen-chef">'+avatar(chef,'chef')+'<span>'+esc(chef.name)+'</span></div>';}
+ for(let i=0;i<4;i++){const chef={name:['Chef Rosa','Chef Ben','Chef Amira','Chef Sam'][i],gender:i%2===1?'boy':'girl',hair:hairs[i],skin:skins[i+1],eyes:'#72513d',style:i%2?'short':'bob'};chefs+='<div class="canteen-chef" title="'+esc(chef.name)+'">'+avatar(chef,'chef')+'</div>';}
  return '<section class="world-stage canteen-stage" aria-label="Bright cafeteria with four chefs and many trays of food"><div class="canteen-windows"><span></span><span></span><span></span></div><div class="canteen-menu">TODAY’S FRESH LUNCH 🍽️</div><div class="canteen-tables"><i></i><i></i><i></i></div>'+
  '<div class="canteen-queue">'+walkers(11,4)+'</div><div class="canteen-chefs">'+chefs+'</div><div class="food-counter"><div class="food-trays">'+trays+'</div></div>'+
  '<div class="scene-location">CAFETERIA · FOUR CHEFS SERVING</div></section>';
@@ -146,7 +146,7 @@ function locker(state){
  let contents='';
  if(l.open){['📕','🌍','📱','🎒'].forEach(function(icon,i){contents+='<div class="locker-thing thing-'+i+'">'+icon+'</div>';});}
  return '<section class="world-stage locker-stage" aria-label="Your own light blue locker among a row of school lockers"><div class="locker-wall"></div><div class="locker-row-bg">'+lockers('locker-back')+'</div><div class="locker-closeup" style="--locker-shade:'+color+'">'+
- '<div class="locker-number">'+esc(state.char.name)+' · 024</div>'+
+ '<div class="locker-number">024</div>'+ 
  (l.open?'<div class="locker-inside"><div class="locker-photo">'+(l.photo?'♡ FAMILY PHOTO':'ADD A PHOTO ♡')+'</div>'+contents+'<div class="locker-shelf"></div></div>':'<div class="locker-vents">≡ ≡ ≡</div><div class="locker-handle">●</div>')+
  '<div class="locker-decorations">'+decorations+'</div></div><div class="scene-location">MY LOCKER · NUMBER 024</div></section>';
 }
@@ -163,8 +163,8 @@ function pe(state){
  return '<section class="world-stage pe-stage" aria-label="Netball court with seven active players on each side, turquoise against pink">'+
  '<div class="pe-sky"><i></i></div><div class="pe-school"></div><div class="pe-bench bench-blue">8 TURQUOISE SUBSTITUTES</div><div class="pe-bench bench-pink">8 PINK SUBSTITUTES</div>'+
  '<div class="netball-court"><div class="court-line centre"></div><div class="court-circle"></div><div class="court-third third-one"></div><div class="court-third third-two"></div><div class="shooting-circle left"></div><div class="shooting-circle right"></div><div class="net-hoop left">◯</div><div class="net-hoop right">◯</div>'+pl+'<span class="game-ball">🏐</span></div>'+
- (net.sentOff?'<div class="sentoff-emily">'+avatar(state.char,'gs')+'<span>'+esc(state.char.name)+' · cheering</span></div>':'')+
- '<div class="pe-teacher">'+avatar(teachers.PE,'adult')+'<span>Coach Morgan</span></div>'+
+ (net.sentOff?'<div class="sentoff-emily">'+avatar(state.char,'gs')+'</div>':'')+
+ '<div class="pe-teacher" title="Coach Morgan">'+avatar(teachers.PE,'adult')+'</div>'+
  '<div class="scene-location">PE · NETBALL · 15 IN EACH SQUAD</div></section>';
 }
 function assembly(){
