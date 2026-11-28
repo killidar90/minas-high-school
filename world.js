@@ -40,7 +40,7 @@ function avatar(person,kind){
  const pony=style==='highpony'?`<path d="M81 38 C102 22 115 38 108 64 C106 77 116 91 105 116 Q97 126 88 116 C102 98 95 84 94 66 Q89 54 78 51Z" fill="${hair}" stroke="#35282c" stroke-opacity=".3" stroke-width="1.3"/><path d="M96 43 Q108 59 102 78 Q109 94 99 112" fill="none" stroke="#fff8e9" stroke-opacity=".23" stroke-width="3" stroke-linecap="round"/><path d="M79 40 Q89 33 95 40" fill="none" stroke="#e8c9a5" stroke-width="4" stroke-linecap="round"/>`:'';
  const back=girl?`<path d="M29 66 Q27 29 55 24 Q90 20 91 65 L${style==='down'?94:88} ${style==='down'?126:style==='bob'?103:89} Q77 ${style==='down'?137:99} 60 ${style==='down'?124:95} Q34 ${style==='down'?138:101} ${style==='down'?27:32} ${style==='down'?115:80} Z" fill="${hair}"/>`:`<path d="M34 68 Q25 30 54 26 Q91 20 88 65 L83 78 L36 78Z" fill="${hair}"/>`;
  const fringe=style==='short'?`<path d="M33 61 Q31 27 58 25 Q86 23 88 61 Q76 45 67 43 Q53 47 44 51Z" fill="${hair}"/>`:`<path d="M32 64 Q30 33 47 27 Q63 19 80 29 Q90 37 88 62 Q85 53 81 49 Q78 56 71 58 Q70 48 65 46 Q58 57 50 60 Q49 49 45 49 Q42 59 34 64Z" fill="${hair}"/><path d="M39 49 Q44 31 61 30 Q76 29 82 42" fill="none" stroke="#fff5dd" stroke-opacity=".24" stroke-width="3" stroke-linecap="round"/><path d="M48 36 Q51 45 49 56 M66 37 Q72 44 71 53" fill="none" stroke="#221c20" stroke-opacity=".18" stroke-width="1.5"/>`;
- const eye=(x,right)=>`<path d="M${x-6} 73 Q${x} 67 ${x+6} 73 Q${x} 78 ${x-6} 73Z" fill="#fffaf5" stroke="#6b4a45" stroke-width="1.1"/><ellipse cx="${x}" cy="73.5" rx="3.55" ry="4.7" fill="${iris}"/><circle cx="${x}" cy="74" r="2.05" fill="#1e2730"/><circle cx="${x-1.2}" cy="71.5" r="1.35" fill="#fff"/><path d="M${x-6} 72 Q${x} 66 ${x+6} 71.5" stroke="#352c31" stroke-width="1.9" stroke-linecap="round" fill="none"/>`+(girl?(right?`<path d="M${x+4.8} 70.1 l3 -4 M${x+5.8} 71.7 l4 -2.5 M${x+6} 73 l4 .3" fill="none" stroke="#29252b" stroke-width="1.45" stroke-linecap="round"/>`:`<path d="M${x-4.8} 70.1 l-3 -4 M${x-5.8} 71.7 l-4 -2.5 M${x-6} 73 l-4 .3" fill="none" stroke="#29252b" stroke-width="1.45" stroke-linecap="round"/>`):'');
+ const eye=(x,right)=>`<path d="M${x-6} 73 Q${x} 67 ${x+6} 73 Q${x} 78 ${x-6} 73Z" fill="#fffaf5" stroke="#6b4a45" stroke-width="1.1"/><ellipse cx="${x}" cy="73.5" rx="2.8" ry="3.7" fill="${iris}"/><circle cx="${x}" cy="74" r="1.65" fill="#1e2730"/><circle cx="${x-1.2}" cy="71.5" r=".95" fill="#fff"/><path d="M${x-6} 72 Q${x} 66 ${x+6} 71.5" stroke="#352c31" stroke-width="1.9" stroke-linecap="round" fill="none"/>`+(girl?(right?`<path d="M${x+4.8} 70.1 l3 -4 M${x+5.8} 71.7 l4 -2.5 M${x+6} 73 l4 .3" fill="none" stroke="#29252b" stroke-width="1.45" stroke-linecap="round"/>`:`<path d="M${x-4.8} 70.1 l-3 -4 M${x-5.8} 71.7 l-4 -2.5 M${x-6} 73 l-4 .3" fill="none" stroke="#29252b" stroke-width="1.45" stroke-linecap="round"/>`):'');
  const top=pe?`<path d="M40 104 L80 104 L95 144 L85 149 L78 128 L78 160 L42 160 L42 128 L35 149 L25 144Z" fill="#f4f8fb" stroke="#758b96" stroke-width="1"/><path d="M45 107 Q60 112 75 107 L78 159 L42 159Z" fill="${kit}"/><text x="60" y="138" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="800" fill="#174654">${gs?'GS':'PE'}</text>`:
  chef?'<path d="M41 103 Q60 98 79 103 L95 144 L84 148 L76 127 L76 161 L44 161 L44 127 L36 148 L25 144Z" fill="#f8f9fa" stroke="#9daeba" stroke-width="1.1"/><path d="M53 105 L60 117 L67 105" stroke="#b0c1c9" stroke-width="2" fill="none"/><circle cx="68" cy="126" r="1.5" fill="#95a4ad"/>':
  ` <path d="M41 105 Q60 97 79 105 L94 145 L84 150 L77 126 L77 160 L43 160 L43 126 L36 150 L26 145Z" fill="${adult?'#40536f':'#203a5c'}" stroke="#172b44" stroke-width="1.2"/><path d="M51 106 L60 125 L69 106 L65 101 L55 101Z" fill="#fffefc"/><path d="M55 104 L60 111 L65 104 L63 133 L60 139 L57 133Z" fill="${adult?'#adc7d4':'#65abc7'}"/><path d="M43 105 L56 119 L51 125 L40 111 Z M77 105 L64 119 L69 125 L80 111Z" fill="${adult?'#566d88':'#315379'}"/><circle cx="72" cy="134" r="1.3" fill="#bfcddd"/>`;
@@ -49,7 +49,7 @@ function avatar(person,kind){
  '<path d="M43 157 L77 157 L76 197 L64 197 L60 169 L56 197 L44 197Z" fill="#293a50" stroke="#19273b" stroke-width="1"/>';
  const freckles=!!p.freckles?'<g fill="#99594c" opacity=".74"><circle cx="40" cy="84" r="1"/><circle cx="44" cy="86" r="1.15"/><circle cx="48" cy="85" r=".95"/><circle cx="52" cy="86" r=".8"/><circle cx="68" cy="86" r=".8"/><circle cx="72" cy="85" r=".95"/><circle cx="76" cy="86" r="1.15"/><circle cx="80" cy="84" r="1"/></g>':'';
  return `<svg class="teen-art" viewBox="0 0 120 212" role="img" aria-label="${esc(p.name||'School student')} — ${gs?'turquoise goal shooter':pe?'PE kit':'school uniform'}" xmlns="http://www.w3.org/2000/svg">
- <ellipse cx="60" cy="205" rx="32" ry="4" fill="#233349" opacity=".14"/>${pony}${back}${legs}${top}
+ <ellipse cx="60" cy="205" rx="25" ry="4" fill="#233349" opacity=".13"/>${legs}${top}<g transform="translate(10.5 18) scale(.825)">${pony}${back}
  <path d="M48 96 L47 111 Q60 119 73 111 L72 96Z" fill="${skin}"/>
  <path d="M35 71 Q31 70 31 78 Q32 88 38 85 M85 71 Q89 70 89 78 Q88 88 82 85" fill="${skin}" stroke="#956f5d" stroke-opacity=".42" stroke-width="1.2"/>
  <path d="M60 38 C78 38 87 49 86 72 C85 92 75 107 60 107 C45 107 35 92 34 72 C33 49 42 38 60 38Z" fill="${skin}" stroke="#8f6958" stroke-opacity=".48" stroke-width="1"/>
@@ -61,28 +61,56 @@ function avatar(person,kind){
  <path d="M55 96 Q60 99 65 96" stroke="#9e5459" stroke-width="2" stroke-linecap="round" fill="none"/>
  ${freckles}${fringe}
  <path d="M37 52 Q34 69 36 79 M83 52 Q86 69 84 79" stroke="${hair}" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+ </g>
  <path d="M41 198 L56 198 L58 205 L37 205Z M64 198 L79 198 L83 205 L62 205Z" fill="#202938"/>
  ${chef?'<path d="M42 38 Q35 20 48 20 Q60 12 72 20 Q85 20 78 38Z" fill="#fff" stroke="#cbd1d6" stroke-width="1.8"/><rect x="40" y="34" width="40" height="10" rx="3" fill="#fff" stroke="#cbd1d6"/>':''}
  </svg>`;
 }
-function person(p,extra){return '<div class="stage-person '+(extra||'')+'" title="'+esc(p.name)+'">'+avatar(p,extra==='coach'?'adult':extra==='chef'?'chef':'')+'<span class="name-tag">'+esc(p.name)+'</span></div>';}
+function person(p,extra){
+ return '<div class="stage-person '+(extra||'')+'" title="'+esc(p.name)+'">'+avatar(p,extra==='coach'?'adult':extra==='chef'?'chef':'')+'</div>';
+}
 function walkers(start,number){
  let s='';
- for(let j=0;j<number;j++){let p=teen(start+j);s+='<div class="walk-actor actor-'+(j%5)+'" style="--delay:'+((j*2)%11)+'s">'+avatar(p,'')+'<span>'+esc(p.name)+'</span></div>';}
+ for(let j=0;j<number;j++){
+  const p=teen(start+j);
+  s+='<div class="walk-actor actor-'+(j%6)+'" title="'+esc(p.name)+'" aria-label="Student '+esc(p.name)+'" style="--delay:'+((j*2)%11)+'s">'+avatar(p,'')+'</div>';
+ }
  return s;
 }
-function lockers(side){let s='<div class="locker-bank '+side+'">';
- for(let j=0;j<24;j++){s+='<div class="hall-locker"><i></i><b></b></div>';}return s+'</div>';}
-function hall(){
- return '<section class="world-stage hall-stage" aria-label="Bright high school hallway with many blue lockers, students and classrooms">'+
- '<div class="hall-ceiling"><span></span><span></span><span></span></div><div class="hall-vanish"><span>MAPLEWOOD HIGH</span></div>'+
- '<div class="hall-floor"></div>'+lockers('bank-left')+lockers('bank-right')+
- '<button class="hall-door door-left" data-room="class" aria-label="Enter classrooms">CLASSROOMS <span>→</span></button>'+
- '<button class="hall-door door-right" data-room="cafeteria" aria-label="Enter cafeteria">CAFETERIA <span>→</span></button>'+
- '<button class="hall-door door-far" data-room="assembly" aria-label="Go to assembly">ASSEMBLY HALL</button>'+
- '<button class="locker-sign" data-room="locker">🔐 OPEN MY LOCKER</button>'+
+function lockers(side){
+ const count=side==='locker-back'?24:9;
+ let s='<div class="locker-bank '+side+'" aria-label="Student-height pale blue lockers">';
+ for(let j=0;j<count;j++)s+='<div class="hall-locker" aria-hidden="true"><i></i><b></b></div>';
+ return s+'</div>';
+}
+function hall(state){
+ const player=state&&state.char?state.char:{name:'Emily',gender:'girl',skin:'#c6a078',eyes:'#4688b2',hair:'#4c322b',style:'highpony',freckles:true};
+ return '<section class="world-stage hall-stage" aria-label="Realistic bright school corridor with reachable light blue lockers, windows, noticeboard, students and small spiders">'+
+ '<div class="hall-back-wall"></div>'+
+ '<div class="hall-ceiling"><span></span><span></span><span></span></div>'+
+ '<div class="hall-left-wall"></div><div class="hall-right-wall"></div>'+
+ '<div class="hall-floor"></div><div class="hall-end-door"><span>LIBRARY</span></div>'+
+ '<div class="hall-windows" aria-label="Daylight from corridor windows"><span></span><span></span><span></span></div>'+
+ '<div class="hall-clock" aria-label="School wall clock"><span></span></div>'+
+ lockers('bank-left')+lockers('bank-right')+
+ '<button class="hall-notice" data-action="hall-notice" aria-label="Read the school noticeboard"><strong>NOTICEBOARD</strong><small>Clubs · Trips · Timetable</small><i></i><i></i></button>'+
+ '<div class="hall-fire-alarm" title="Fire alarm" aria-label="School fire alarm"></div>'+
+ '<div class="hall-radiator" aria-hidden="true"></div>'+
+ '<button class="hall-water" data-action="hall-water" aria-label="Drink from the water fountain"><span></span><b>WATER</b></button>'+
+ '<button class="hall-trophies" data-action="hall-trophies" aria-label="Look at the school trophies"><span>🏆</span><small>SCHOOL TROPHIES</small></button>'+
+ '<div class="hall-bench" aria-label="Wooden corridor bench"></div>'+
+ '<div class="hall-bin" title="Recycling bin" aria-label="Recycling bin"></div>'+
+ '<div class="hall-bag" title="Student backpack" aria-label="Student backpack"></div>'+
+ '<div class="hall-planter" aria-label="Indoor plant"><i></i><i></i><i></i></div>'+
+ '<button class="hall-spider spider-one" data-action="hall-spider" aria-label="Spot a tiny spider near the window">🕷</button>'+
+ '<button class="hall-spider spider-two" data-action="hall-spider" aria-label="Spot another tiny spider near the noticeboard">🕷</button>'+
+ '<button class="hall-door door-left" data-room="class" aria-label="Enter a classroom">CLASSROOM 2B</button>'+
+ '<button class="hall-door door-right" data-room="cafeteria" aria-label="Go to the cafeteria">DINING HALL</button>'+
+ '<button class="hall-door door-far" data-room="assembly" aria-label="Go to assembly">ASSEMBLY</button>'+
+ '<button class="locker-sign" data-room="locker" aria-label="Open Emily’s locker">OPEN LOCKER 024</button>'+
  '<div class="hall-people">'+walkers(2,6)+'</div>'+
- '<div class="scene-location">HALLWAY · SCHOOL DAY</div></section>';
+ '<div class="hall-emily" title="'+esc(player.name)+'" aria-label="'+esc(player.name)+' standing in the school corridor">'+avatar(player)+'</div>'+
+ '<div class="scene-location">MAPLEWOOD HIGH · MAIN CORRIDOR</div></section>';
 }
 function school(){
  return '<section class="world-stage entrance-stage"><div class="entrance-sky"><i></i><i></i></div><div class="entrance-building"><div class="entrance-roof"></div><div class="school-name">MAPLEWOOD HIGH SCHOOL</div><div class="entrance-windows"></div><div class="entrance-doors"></div></div><div class="entrance-grass"></div><div class="entrance-students">'+walkers(0,4)+'</div><div class="scene-location">WELCOME TO YOUR SCHOOL</div></section>';
