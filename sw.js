@@ -1,4 +1,4 @@
-const CACHE='minas-school-v2-20261128';
+const CACHE='minas-school-v3-20261128';
 const FILES=['./','./index.html','./world.js','./experience.js','./experience.css','./manifest.webmanifest','./assets/icon.svg','./assets/icon-192.png','./assets/icon-512.png','./assets/icon-apple.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)));self.skipWaiting();});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('minas-school-')&&k!==CACHE).map(k=>caches.delete(k)))));self.clients.claim();});
