@@ -33,32 +33,37 @@ const subjects={
 };
 function teen(i){return teens[((i%teens.length)+teens.length)%teens.length];}
 function avatar(person,kind){
- const p=person||teens[0],girl=p.gender!=='boy',skin=p.skin||'#c6a078',hair=p.hair||'#4c322b',eye=p.eyes||'#85704f',style=p.style||'highpony',freckles=!!p.freckles,pe=kind==='pe',gs=kind==='gs',chef=kind==='chef',adult=kind==='adult';
- const fringe=(style==='highpony'||style==='bob'||style==='down') ? '<path d="M35 61 Q41 25 64 31 Q87 30 85 59 Q77 49 66 48 Q53 60 37 58 Z" fill="'+hair+'"/><path d="M53 36 Q50 54 43 59" stroke="'+hair+'" stroke-width="7" stroke-linecap="round"/>' : '<path d="M35 57 Q42 26 66 30 Q84 32 86 56 Q65 41 35 57Z" fill="'+hair+'"/>';
- const pony=style==='highpony'?'<path d="M83 37 Q120 14 103 69 Q92 83 88 64 L78 47 Z" fill="'+hair+'" stroke="'+hair+'" stroke-width="2"/><path d="M82 37 Q95 33 99 41" stroke="#dcb881" stroke-width="4" fill="none"/>':'';
- const hairBack=girl?'<ellipse cx="60" cy="58" rx="32" ry="'+(style==='down'?47:36)+'" fill="'+hair+'"/>':'<ellipse cx="60" cy="50" rx="27" ry="24" fill="'+hair+'"/>';
- const eyebrows='<path d="M43 65 Q49 61 55 64 M65 64 Q71 61 77 65" stroke="'+hair+'" stroke-width="2" fill="none" stroke-linecap="round"/>';
- const eyes='<ellipse cx="49" cy="73" rx="7.5" ry="8" fill="#fff" stroke="#473d42" stroke-width="1.4"/><ellipse cx="71" cy="73" rx="7.5" ry="8" fill="#fff" stroke="#473d42" stroke-width="1.4"/><ellipse cx="49" cy="74" rx="4.3" ry="6" fill="'+eye+'"/><ellipse cx="71" cy="74" rx="4.3" ry="6" fill="'+eye+'"/><circle cx="49" cy="75" r="2.5" fill="#252330"/><circle cx="71" cy="75" r="2.5" fill="#252330"/><circle cx="47.7" cy="72" r="1.5" fill="#fff"/><circle cx="69.7" cy="72" r="1.5" fill="#fff"/>';
- const freckleDots=freckles?'<g fill="#9b5948" opacity=".78"><circle cx="42" cy="84" r="1.2"/><circle cx="47" cy="86" r="1"/><circle cx="52" cy="84" r=".9"/><circle cx="68" cy="84" r=".9"/><circle cx="73" cy="86" r="1"/><circle cx="78" cy="84" r="1.2"/></g>':'';
- const bodyColour=chef?'#fafafa':pe?'#70d8d6':adult?'#425c7d':'#a5d0ee';
- const body= '<path d="M41 103 L79 103 L97 141 L86 151 L76 135 L76 158 L44 158 L44 135 L34 151 L23 141 Z" fill="'+bodyColour+'" stroke="#5e6880" stroke-width="1.5"/>' +
- (pe?'<path d="M45 110 L75 110" stroke="#f5ffff" stroke-width="2"/><text x="60" y="136" text-anchor="middle" font-size="18" font-weight="900" fill="#245f6a">'+(gs?'GS':'PE')+'</text>':
- chef?'<path d="M53 104 L60 114 L67 104" fill="none" stroke="#d9d9db" stroke-width="3"/><path d="M43 119 L77 119" stroke="#ddd" stroke-width="1.5"/>':
- adult?'<path d="M48 107 L60 123 L72 107" fill="none" stroke="#e4f1f8" stroke-width="3"/><path d="M57 113 L63 113 L65 141 L60 147 L55 141 Z" fill="#d8b197"/>':
- '<path d="M43 115 L78 115 M43 124 L78 124" stroke="#9e6c58" stroke-width="2.3" opacity=".8"/><path d="M54 106 L66 106 L67 132 L61 141 L54 131 Z" fill="#755040" stroke="#3a3039" stroke-width="1.4"/><path d="M55 113 L65 113 M55 119 L66 119 M56 125 L66 125" stroke="#191e2e" stroke-width="1.6"/>');
- const lower=pe?'<path d="M45 156 L76 156 L78 166 L43 166 Z" fill="#fff"/><path d="M46 166 L44 192 L56 192 L60 168 L64 192 L76 192 L74 166" fill="'+skin+'"/>':
- girl&&!adult&&!chef?'<path d="M44 153 L76 153 L85 181 L35 181 Z" fill="#253f70" stroke="#22395f" stroke-width="1.3"/><path d="M45 154 L42 179 M54 153 L52 181 M64 153 L65 181 M75 154 L79 180" stroke="#ad886c" stroke-width="2"/><rect x="44" y="152" width="32" height="5" rx="2" fill="#7f563b"/><rect x="57" y="152" width="7" height="5" rx="1" fill="#ccd8d9"/><path d="M47 181 L47 198 M72 181 L72 198" stroke="'+skin+'" stroke-width="9"/>':
- '<path d="M45 154 L76 154 L75 198 L64 198 L60 170 L55 198 L44 198 Z" fill="'+(pe?'#4d7d9d':'#3d2c28')+'" stroke="#29202b" stroke-width="1"/><path d="M48 159 L48 195 M72 159 L72 195" stroke="#1b1b20" opacity=".65" stroke-width="1"/>';
- return '<svg class="teen-art" viewBox="0 0 120 212" role="img" aria-label="'+esc(p.name||'School student')+'" xmlns="http://www.w3.org/2000/svg">'+
- '<ellipse cx="60" cy="205" rx="34" ry="5" fill="#333a5c" opacity=".15"/>'+pony+hairBack+
- '<path d="M40 100 L44 91 L76 91 L80 100" fill="'+skin+'"/>'+
- '<ellipse cx="33" cy="77" rx="5" ry="8" fill="'+skin+'"/><ellipse cx="87" cy="77" rx="5" ry="8" fill="'+skin+'"/>'+
- '<ellipse cx="60" cy="72" rx="26" ry="32" fill="'+skin+'" stroke="#97694f" stroke-width=".8"/>'+
- fringe+eyebrows+eyes+freckleDots+
- '<path d="M60 80 l-2 7 l4 0" fill="none" stroke="#a8755b" stroke-width="1.2" stroke-linecap="round"/><path d="M54 92 Q60 97 66 92" stroke="#9c5c55" stroke-width="1.6" fill="none" stroke-linecap="round"/>'+
- '<path d="M42 102 Q60 109 78 102" fill="'+skin+'"/>'+body+lower+
- '<path d="M42 198 L57 198 L59 204 L39 204 Z M63 198 L78 198 L82 204 L61 204 Z" fill="#232836"/>'+
- (chef?'<path d="M42 39 Q36 21 48 21 Q60 13 72 21 Q84 21 78 39Z" fill="#fff" stroke="#d8dbe6" stroke-width="2"/><rect x="39" y="35" width="42" height="9" rx="3" fill="#fff" stroke="#d8dbe6"/>':'')+'</svg>';
+ const p=person||teens[0],girl=p.gender!=='boy',safe=(v,f)=>/^#[0-9a-f]{6}$/i.test(String(v||''))?v:f;
+ const skin=safe(p.skin,'#c6a078'),hair=safe(p.hair,'#4c322b'),iris=safe(p.eyes,'#4688b2');
+ const style=['highpony','down','bob','short'].includes(p.style)?p.style:'highpony',chef=kind==='chef',adult=kind==='adult',gs=kind==='gs',pe=kind==='pe'||gs||kind==='pink';
+ const kit=kind==='pink'?'#f29eb9':'#42cbd0';
+ const pony=style==='highpony'?`<path d="M81 38 C102 22 115 38 108 64 C106 77 116 91 105 116 Q97 126 88 116 C102 98 95 84 94 66 Q89 54 78 51Z" fill="${hair}" stroke="#35282c" stroke-opacity=".3" stroke-width="1.3"/><path d="M96 43 Q108 59 102 78 Q109 94 99 112" fill="none" stroke="#fff8e9" stroke-opacity=".23" stroke-width="3" stroke-linecap="round"/><path d="M79 40 Q89 33 95 40" fill="none" stroke="#e8c9a5" stroke-width="4" stroke-linecap="round"/>`:'';
+ const back=girl?`<path d="M29 66 Q27 29 55 24 Q90 20 91 65 L${style==='down'?94:88} ${style==='down'?126:style==='bob'?103:89} Q77 ${style==='down'?137:99} 60 ${style==='down'?124:95} Q34 ${style==='down'?138:101} ${style==='down'?27:32} ${style==='down'?115:80} Z" fill="${hair}"/>`:`<path d="M34 68 Q25 30 54 26 Q91 20 88 65 L83 78 L36 78Z" fill="${hair}"/>`;
+ const fringe=style==='short'?`<path d="M33 61 Q31 27 58 25 Q86 23 88 61 Q76 45 67 43 Q53 47 44 51Z" fill="${hair}"/>`:`<path d="M32 64 Q30 33 47 27 Q63 19 80 29 Q90 37 88 62 Q85 53 81 49 Q78 56 71 58 Q70 48 65 46 Q58 57 50 60 Q49 49 45 49 Q42 59 34 64Z" fill="${hair}"/><path d="M39 49 Q44 31 61 30 Q76 29 82 42" fill="none" stroke="#fff5dd" stroke-opacity=".24" stroke-width="3" stroke-linecap="round"/><path d="M48 36 Q51 45 49 56 M66 37 Q72 44 71 53" fill="none" stroke="#221c20" stroke-opacity=".18" stroke-width="1.5"/>`;
+ const eye=(x,right)=>`<path d="M${x-6} 73 Q${x} 67 ${x+6} 73 Q${x} 78 ${x-6} 73Z" fill="#fffaf5" stroke="#6b4a45" stroke-width="1.1"/><ellipse cx="${x}" cy="73.5" rx="3.55" ry="4.7" fill="${iris}"/><circle cx="${x}" cy="74" r="2.05" fill="#1e2730"/><circle cx="${x-1.2}" cy="71.5" r="1.35" fill="#fff"/><path d="M${x-6} 72 Q${x} 66 ${x+6} 71.5" stroke="#352c31" stroke-width="1.9" stroke-linecap="round" fill="none"/>`+(girl?(right?`<path d="M${x+4.8} 70.1 l3 -4 M${x+5.8} 71.7 l4 -2.5 M${x+6} 73 l4 .3" fill="none" stroke="#29252b" stroke-width="1.45" stroke-linecap="round"/>`:`<path d="M${x-4.8} 70.1 l-3 -4 M${x-5.8} 71.7 l-4 -2.5 M${x-6} 73 l-4 .3" fill="none" stroke="#29252b" stroke-width="1.45" stroke-linecap="round"/>`):'');
+ const top=pe?`<path d="M40 104 L80 104 L95 144 L85 149 L78 128 L78 160 L42 160 L42 128 L35 149 L25 144Z" fill="#f4f8fb" stroke="#758b96" stroke-width="1"/><path d="M45 107 Q60 112 75 107 L78 159 L42 159Z" fill="${kit}"/><text x="60" y="138" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="800" fill="#174654">${gs?'GS':'PE'}</text>`:
+ chef?'<path d="M41 103 Q60 98 79 103 L95 144 L84 148 L76 127 L76 161 L44 161 L44 127 L36 148 L25 144Z" fill="#f8f9fa" stroke="#9daeba" stroke-width="1.1"/><path d="M53 105 L60 117 L67 105" stroke="#b0c1c9" stroke-width="2" fill="none"/><circle cx="68" cy="126" r="1.5" fill="#95a4ad"/>':
+ ` <path d="M41 105 Q60 97 79 105 L94 145 L84 150 L77 126 L77 160 L43 160 L43 126 L36 150 L26 145Z" fill="${adult?'#40536f':'#203a5c'}" stroke="#172b44" stroke-width="1.2"/><path d="M51 106 L60 125 L69 106 L65 101 L55 101Z" fill="#fffefc"/><path d="M55 104 L60 111 L65 104 L63 133 L60 139 L57 133Z" fill="${adult?'#adc7d4':'#65abc7'}"/><path d="M43 105 L56 119 L51 125 L40 111 Z M77 105 L64 119 L69 125 L80 111Z" fill="${adult?'#566d88':'#315379'}"/><circle cx="72" cy="134" r="1.3" fill="#bfcddd"/>`;
+ const legs=pe?`<path d="M43 158 L77 158 L78 170 L42 170Z" fill="#243b58"/><path d="M49 170 L46 196 M71 170 L74 196" stroke="${skin}" stroke-width="10" stroke-linecap="round"/>`:
+ girl&&!adult&&!chef?`<path d="M43 158 L77 158 L84 181 Q60 186 36 181Z" fill="#223657" stroke="#172940" stroke-width="1"/><path d="M50 162 L45 179 M61 162 L60 182 M72 162 L77 179" stroke="#62809d" stroke-opacity=".34" stroke-width="1.2"/><path d="M48 182 L47 198 M72 182 L73 198" stroke="${skin}" stroke-width="9" stroke-linecap="round"/>`:
+ '<path d="M43 157 L77 157 L76 197 L64 197 L60 169 L56 197 L44 197Z" fill="#293a50" stroke="#19273b" stroke-width="1"/>';
+ const freckles=!!p.freckles?'<g fill="#99594c" opacity=".74"><circle cx="40" cy="84" r="1"/><circle cx="44" cy="86" r="1.15"/><circle cx="48" cy="85" r=".95"/><circle cx="52" cy="86" r=".8"/><circle cx="68" cy="86" r=".8"/><circle cx="72" cy="85" r=".95"/><circle cx="76" cy="86" r="1.15"/><circle cx="80" cy="84" r="1"/></g>':'';
+ return `<svg class="teen-art" viewBox="0 0 120 212" role="img" aria-label="${esc(p.name||'School student')} — ${gs?'turquoise goal shooter':pe?'PE kit':'school uniform'}" xmlns="http://www.w3.org/2000/svg">
+ <ellipse cx="60" cy="205" rx="32" ry="4" fill="#233349" opacity=".14"/>${pony}${back}${legs}${top}
+ <path d="M48 96 L47 111 Q60 119 73 111 L72 96Z" fill="${skin}"/>
+ <path d="M35 71 Q31 70 31 78 Q32 88 38 85 M85 71 Q89 70 89 78 Q88 88 82 85" fill="${skin}" stroke="#956f5d" stroke-opacity=".42" stroke-width="1.2"/>
+ <path d="M60 38 C78 38 87 49 86 72 C85 92 75 107 60 107 C45 107 35 92 34 72 C33 49 42 38 60 38Z" fill="${skin}" stroke="#8f6958" stroke-opacity=".48" stroke-width="1"/>
+ <path d="M38 77 Q39 94 53 101 M82 77 Q81 94 67 101" stroke="#623f38" stroke-opacity=".13" stroke-width="3" fill="none"/>
+ <path d="M37 83 Q42 87 49 86 M71 86 Q77 87 83 83" stroke="#db8a80" stroke-width="6" opacity=".19" fill="none"/>
+ <path d="M42 64 Q48 61 55 64 M65 64 Q72 61 78 64" fill="none" stroke="${hair}" stroke-width="2.1" stroke-linecap="round"/>
+ ${eye(49,false)}${eye(71,true)}
+ <path d="M60 76 Q57 84 57 88 Q60 91 64 88" fill="none" stroke="#996d59" stroke-opacity=".8" stroke-width="1.15" stroke-linecap="round"/>
+ <path d="M55 96 Q60 99 65 96" stroke="#9e5459" stroke-width="2" stroke-linecap="round" fill="none"/>
+ ${freckles}${fringe}
+ <path d="M37 52 Q34 69 36 79 M83 52 Q86 69 84 79" stroke="${hair}" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+ <path d="M41 198 L56 198 L58 205 L37 205Z M64 198 L79 198 L83 205 L62 205Z" fill="#202938"/>
+ ${chef?'<path d="M42 38 Q35 20 48 20 Q60 12 72 20 Q85 20 78 38Z" fill="#fff" stroke="#cbd1d6" stroke-width="1.8"/><rect x="40" y="34" width="40" height="10" rx="3" fill="#fff" stroke="#cbd1d6"/>':''}
+ </svg>`;
 }
 function person(p,extra){return '<div class="stage-person '+(extra||'')+'" title="'+esc(p.name)+'">'+avatar(p,extra==='coach'?'adult':extra==='chef'?'chef':'')+'<span class="name-tag">'+esc(p.name)+'</span></div>';}
 function walkers(start,number){
@@ -124,10 +129,13 @@ function pe(state){
  [85,65,'GK','pink',16],[69,21,'GD','pink',19],[53,42,'WD','pink',24],[46,72,'C','pink',22],[35,25,'WA','pink',18],[21,73,'GA','pink',25],[14,32,'GS','pink',20]
  ];
  const pl=players.map(function(x){const isEmily=x[2]==='GS'&&x[3]==='turquoise';
- return '<div class="court-player '+x[3]+' '+(isEmily?'emily-player':'')+'" style="left:'+x[0]+'%;top:'+x[1]+'%" title="'+esc(isEmily?state.char.name:teen(x[4]||0).name)+' — '+x[2]+'"><span class="court-face"></span><b>'+x[2]+'</b></div>';}).join('');
+  if(isEmily&&net.sentOff)return '';
+  const player=isEmily?state.char:teen(x[4]||0),colour=x[3]==='pink'?'pink':isEmily?'gs':'pe';
+  return '<div class="court-player '+x[3]+' '+(isEmily?'emily-player':'')+'" style="left:'+x[0]+'%;top:'+x[1]+'%" title="'+esc(player.name)+' — '+x[2]+'">'+avatar(player,colour)+'<b>'+x[2]+'</b></div>';}).join('');
  return '<section class="world-stage pe-stage" aria-label="Netball court with seven active players on each side, turquoise against pink">'+
  '<div class="pe-sky"><i></i></div><div class="pe-school"></div><div class="pe-bench bench-blue">8 TURQUOISE SUBSTITUTES</div><div class="pe-bench bench-pink">8 PINK SUBSTITUTES</div>'+
  '<div class="netball-court"><div class="court-line centre"></div><div class="court-circle"></div><div class="court-third third-one"></div><div class="court-third third-two"></div><div class="shooting-circle left"></div><div class="shooting-circle right"></div><div class="net-hoop left">◯</div><div class="net-hoop right">◯</div>'+pl+'<span class="game-ball">🏐</span></div>'+
+ (net.sentOff?'<div class="sentoff-emily">'+avatar(state.char,'gs')+'<span>'+esc(state.char.name)+' · cheering</span></div>':'')+
  '<div class="pe-teacher">'+avatar(teachers.PE,'adult')+'<span>Coach Morgan</span></div>'+
  '<div class="scene-location">PE · NETBALL · 15 IN EACH SQUAD</div></section>';
 }
