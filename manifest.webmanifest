@@ -1,17 +1,32 @@
 {
   "name": "Mina's High School",
   "short_name": "Mina's School",
-  "description": "Make your own school day: lessons, worksheets, lockers and lunch.",
+  "description": "Explore a bright school, design Emily, attend lessons, eat lunch and play netball.",
   "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#f7f3ff",
-  "theme_color": "#7969d9",
+  "orientation": "any",
+  "background_color": "#eaf8ff",
+  "theme_color": "#eaf8ff",
   "icons": [
-    {"src":"./assets/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"},
-    {"src":"./assets/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
-    {"src":"./assets/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"}
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
   ]
 }
