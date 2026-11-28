@@ -33,6 +33,7 @@ const subjects={
 };
 function teen(i){return teens[((i%teens.length)+teens.length)%teens.length];}
 function avatar(person,kind){
+ if(typeof window.MinaRealisticAvatar==='function')return window.MinaRealisticAvatar(person,kind);
  const p=person||teens[0],girl=p.gender!=='boy',safe=(v,f)=>/^#[0-9a-f]{6}$/i.test(String(v||''))?v:f;
  const skin=safe(p.skin,'#c6a078'),hair=safe(p.hair,'#4c322b'),iris=safe(p.eyes,'#4688b2');
  const style=['highpony','down','bob','short'].includes(p.style)?p.style:'highpony',chef=kind==='chef',adult=kind==='adult',gs=kind==='gs',pe=kind==='pe'||gs||kind==='pink';
